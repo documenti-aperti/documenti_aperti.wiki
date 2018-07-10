@@ -1,4 +1,4 @@
-#python simple image cropper (PySIC)
+# python simple image cropper (PySIC)
 Project born by intership.
 
 # Objective
@@ -7,6 +7,7 @@ The users only need to scan the pages even with a portable scanner **on an high 
 With a simple method the script finds the color changing on the axes, from the top and from the bottom then it crosses the data to create a rectangle in which the page should stay. Then it crops the page with a jump (to improve the looks of the output)<br>
 
 # Colors & Algorithm
+### cropping
 To define a rectangle you only need two points: the top-left one and the bottom-right one.<br>
 So I need to find 4 coordinates (two abscissae and two ordinates). A way to solve this problem is to analyze pixel by pixel where the first big color changing appears. One from the top to the bottom, one from the left to the right, and the opposite two. (One from the bottom to the top and one from the right to the left).<br>
 The color are written in BGR format thanks to the openCV library.<br>
@@ -17,9 +18,12 @@ If the distance is bigger than a certain P I can firmly say that there was a cha
 Added the rotation algorithm which recognise if an image is skew.<br>
 #### new
 Now it do the same thing but in a gray scale format.<br>
+### rotating
 It also find the image rotation by the "Projection profile method".<br>
 By testing several times and findig the best solution, the script detect the skew and correct it.<br>
 It load the image in negative grayscale and with scipy and numpy sums it determines if the angle its the correct one.<br>
+### reading
+The reading script elaborate the images cropped by the cropper script and send them to "tesseract" to get an hOCR file wich contains the text boxes with the relative coordinates.<br>
 
 ## Debugging mode
 I added a debug mode where you can see the algorithm results.<br>
