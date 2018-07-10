@@ -100,7 +100,7 @@ I added a debug mode where you can see the algorithm results.<br>
 Pratically all the *openCV* extensions :<br>
 ".jpeg", ".jpg", ".png", ".tif", ".tiff", ".bmp", ".dib", ".jpe", ".jp2", ".webp", ".pbm", ".pgm", ".ppm", ".sr", ".ras"<br>
 
-## Optimizations
+## Optimization
 To improve the algorithm velocity and the reduce the effort, when it analyzes the image it reduces its dimensions (with a coefficent K = DIMENSIONS / 500) and after it finds the points it crops the original image from the two points coordinates multiplied by K.<br>
 Also the jump is based on the coefficent K.<br>
 
