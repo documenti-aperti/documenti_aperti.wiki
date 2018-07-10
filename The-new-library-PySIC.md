@@ -13,7 +13,7 @@ So I need to find 4 coordinates (two abscissae and two ordinates). A way to solv
 The color are written in BGR format thanks to the openCV library.<br>
 #### old
 The color changing is defined by the **Euclidian distance** [HERE](https://en.wikipedia.org/wiki/Color_difference):<br>
-distance = square_root((R0 - R1) ** 2, (B0 - B1) ** 2, (G0 - G1) ** 2).<br>
+distance =\sqrt{(R0 - R1)^2, (B0 - B1)^2, (G0 - G1)^2}.<br>
 If the distance is bigger than a certain P I can firmly say that there was a change!<br>
 Added the rotation algorithm which recognise if an image is skew.<br>
 #### new
@@ -41,10 +41,10 @@ Also the jump is based on the coefficent K.<br>
 Removed some bugs to the cropper script, adapted to work on all platform.<br>
 It load the images in grey scale so the distance its a simple difference.<br>
 Added the Rotation Algorithm.<br>
-Added the text output on a .txt.<br>
+Added the text output on a ".txt".<br>
 Fixed some unicode problem.<br>
 #### new v1.2
 Removed bugs.<br>
 Now the reader will not make a txt file but an Hocr to improve the human correction helpness.<br>
-Updated Main.py nd Reader.py<br>
-Added Build.py to let you run the script easier<br>
+Updated Main.py and Reader.py.<br>
+Added Build.py to let you run the script easier.<br>
