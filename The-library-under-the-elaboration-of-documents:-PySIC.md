@@ -106,13 +106,13 @@ Also the jump is based on the coefficent K.<br>
 
 ### CHANGELOG
 #### New v1.1
-Removed some bugs to the cropper script, adapted to work on all platform.<br>
-It load the images in grey scale so the distance its a simple difference.<br>
-Added the Rotation Algorithm.<br>
-Added the text output on a ".txt".<br>
-Fixed some unicode problem.<br>
+ - Removed some bugs to the cropper script, adapted to work on all platform.<br>
+ - It load the images in grey scale so the distance its a simple difference.<br>
+ - Added the Rotation Algorithm.<br>
+ - Added the text output on a ".txt".<br>
+ - Fixed some unicode problem.<br>
 #### New v1.2
-Removed bugs.<br>
-Now the reader will not make a txt file but an Hocr to improve the human correction helpness.<br>
-Updated Main.py and Reader.py.<br>
-Added Build.py to let you run the script easier.<br>
+ - Removed bugs.<br>
+ - Now the reader will not make a txt file but an Hocr to improve the human correction helpness.<br>
+ - Updated Main.py and Reader.py.<br>
+ - Added Build.py to let you run the script easier.<br>
