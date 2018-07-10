@@ -1,8 +1,8 @@
 # Python simple image cropper (PySIC)
-Project born by intership.
+A project born by intership.
 
 # How the system uses this library
-We loaded this library on a site [DocumentiAperti](https://documentiaperti.org/)
+We loaded this library on the site [DocumentiAperti](https://documentiaperti.org/)
 ## Requirements
 
 The evironment of python3 ( pip3 , setuptools...)
