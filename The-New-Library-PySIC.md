@@ -1,11 +1,9 @@
 # Python simple image cropper (PySIC)
-A project born by intership.
+We made and installed this library on the site [Documenti Aperti](https://documentiaperti.org/) for the elaboration of the documents inside Documenti Aperti. Images related to document needs to be put in ```./data``` folder, whereas the files created by the elaboration of images are put in ```./output``` folder, that contains two others folder based on on the type of the file: ```./output/out_hocr``` for .hocr files and ```./output/out_pdf``` for pdf files.
 
-# How the system uses this library
-We installed this library on the site [documenti_aperti](https://documentiaperti.org/).
 ## Requirements
 
-The enviroment of python3 (pip3, setuptools etc...)
+The evironment of python3 ( pip3 , setuptools...)
 
 ```bash
 sudo apt-get install libpng-dev libjpeg-dev libtiff-dev zlib1g-dev
@@ -23,7 +21,7 @@ sudo ldconfig
 
 
 
-Tesseract (> 3.05)
+tesseract ( > 3.05)
 
 ```bash
 sudo apt-get install git
@@ -37,7 +35,7 @@ sudo ldconfig
 git clone https://github.com/tesseract-ocr/tessdata.git
 sudo mv ~/tessdata/* /usr/local/share/tessdata/
 ```
-Another way it can be done in ubuntu by using tesseract 4
+Another way in ubuntu was done by using tesseract 4
 
 ```bash
 sudo add-apt-repository ppa:alex-p/tesseract-ocr
@@ -63,7 +61,7 @@ cd image_to_hOCR
 sudo apt-get install libxml2-dev libxslt1-dev
 sudo python3 setup.py install
 ```
-Put your images or scans in the ```./data``` directory and test it:
+Put your images or scans in ```./data``` directory and test it:
 
 ```python
 import pySIC
@@ -72,8 +70,8 @@ pySIC.elaborate("merge_ocr",ocr=True,lang='ita')
 ```
 
 # Aims
-The objective was to create a script which helps users to digitalize a book.<br>
-The user only needs to scan the pages even with a portable scanner **on an high contrast** background.<br>
+The objective was to create a script, which helps users to digitalize a book.<br>
+The users only need to scan the pages even with a portable scanner **on an high contrast** background.<br>
 With a simple method the script finds the color changing on the axes, from the top and from the bottom then it crosses the data to create a rectangle in which the page should stay. Then it crops the page with a jump (to improve the looks of the output).<br>
 
 # Colors & Algorithm
@@ -87,13 +85,13 @@ distance =\sqrt{(R0 - R1)^2, (B0 - B1)^2, (G0 - G1)^2}.<br>
 If the distance is bigger than a certain P I can firmly say that there was a change!<br>
 Added the rotation algorithm which recognise if an image is skew.<br>
 #### New
-Now it does the same thing but in a gray scale format.<br>
+Now it do the same thing but in a gray scale format.<br>
 ### Rotating
-It also finds the image rotation using the "Projection profile method".<br>
-By testing several times and finding the best solution, the script detects the skew and corrects it.<br>
-It loads the image in a negative grayscale and with the scipy and the numpy libraries sums it, determining if the angle is the correct one.<br>
-### Reading
-The reading script elaborates the images cropped by the cropper script and sends them to "tesseract" to get an hOCR file which contains the text boxes with the relative coordinates.<br>
+It also find the image rotation by the "Projection profile method".<br>
+By testing several times and findig the best solution, the script detect the skew and correct it.<br>
+It load the image in negative grayscale and with scipy and numpy sums it determines if the angle its the correct one.<br>
+### R eading
+The reading script elaborate the images cropped by the cropper script and send them to "tesseract" to get an hOCR file wich contains the text boxes with the relative coordinates.<br>
 
 ## Debugging mode
 I added a debug mode where you can see the algorithm results.<br>
@@ -103,18 +101,18 @@ Pratically all the *openCV* extensions :<br>
 ".jpeg", ".jpg", ".png", ".tif", ".tiff", ".bmp", ".dib", ".jpe", ".jp2", ".webp", ".pbm", ".pgm", ".ppm", ".sr", ".ras"<br>
 
 ## Optimizations
-To improve the algorithm velocity and to reduce the effort, when it analyzes the image it reduces it's dimensions (with a coefficent K = DIMENSIONS / 500) and after it finds the points it crops the original image from the two points coordinates multiplied by K.<br>
-The jump is based on the coefficent K too.<br>
+To improve the algorithm velocity and the reduce the effort, when it analyzes the image it reduces its dimensions (with a coefficent K = DIMENSIONS / 500) and after it finds the points it crops the original image from the two points coordinates multiplied by K.<br>
+Also the jump is based on the coefficent K.<br>
 
 ### CHANGES
 #### New v1.1
 Removed some bugs to the cropper script, adapted to work on all platform.<br>
-Now it loads the images in grey scale so the distance is a simple difference.<br>
+It load the images in grey scale so the distance its a simple difference.<br>
 Added the Rotation Algorithm.<br>
 Added the text output on a ".txt".<br>
-Fixed some unicode problems.<br>
+Fixed some unicode problem.<br>
 #### New v1.2
 Removed bugs.<br>
-Now the reader will not make a .txt file but an hOcr to improve the GUI of documenti_aperti.<br>
+Now the reader will not make a txt file but an Hocr to improve the human correction helpness.<br>
 Updated Main.py and Reader.py.<br>
 Added Build.py to let you run the script easier.<br>
