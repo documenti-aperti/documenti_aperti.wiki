@@ -16,7 +16,10 @@ distance = square_root((R0 - R1) ** 2, (B0 - B1) ** 2, (G0 - G1) ** 2).<br>
 If the distance is bigger than a certain P I can firmly say that there was a change!<br>
 Added the rotation algorithm which recognise if an image is skew.<br>
 #### new
-Now it do the same thing but in a gray scale format.
+Now it do the same thing but in a gray scale format.<br>
+It also find the image rotation by the "Projection profile method".<br>
+By testing several times and findig the best solution, the script detect the skew and correct it.<br>
+It load the image in negative grayscale and with scipy and numpy sums it determines if the angle its the correct one.<br>
 
 ## Debugging mode
 I added a debug mode where you can see the algorithm results.<br>
