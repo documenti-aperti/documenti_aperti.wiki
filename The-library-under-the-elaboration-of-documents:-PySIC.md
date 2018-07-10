@@ -90,7 +90,7 @@ Now it do the same thing but in a gray scale format.<br>
 It also find the image rotation by the "Projection profile method".<br>
 By testing several times and findig the best solution, the script detect the skew and correct it.<br>
 It load the image in negative grayscale and with scipy and numpy sums it determines if the angle its the correct one.<br>
-### R eading
+### Reading
 The reading script elaborate the images cropped by the cropper script and send them to "tesseract" to get an hOCR file wich contains the text boxes with the relative coordinates.<br>
 
 ## Debugging mode
@@ -104,7 +104,7 @@ Pratically all the *openCV* extensions :<br>
 To improve the algorithm velocity and the reduce the effort, when it analyzes the image it reduces its dimensions (with a coefficent K = DIMENSIONS / 500) and after it finds the points it crops the original image from the two points coordinates multiplied by K.<br>
 Also the jump is based on the coefficent K.<br>
 
-### CHANGES
+### CHANGELOG
 #### New v1.1
 Removed some bugs to the cropper script, adapted to work on all platform.<br>
 It load the images in grey scale so the distance its a simple difference.<br>
