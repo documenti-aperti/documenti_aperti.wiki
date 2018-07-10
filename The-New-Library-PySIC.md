@@ -1,7 +1,77 @@
 # Python simple image cropper (PySIC)
 Project born by intership.
 
-# Objective
+# How the system uses this library
+We loaded this library on a site [DocumentiApert](https://documentiaperti.org/)
+## Requirements
+
+The evironment of python3 ( pip3 , setuptools...)
+
+```bash
+sudo apt-get install libpng-dev libjpeg-dev libtiff-dev zlib1g-dev
+sudo apt-get install gcc g++
+sudo apt-get install autoconf automake libtool checkinstall
+
+wget http://www.leptonica.org/source/leptonica-1.76.0.tar.gz
+tar -zxvf leptonica-1.76.0.tar.gz
+cd leptonica-1.76.0
+./configure
+make
+sudo checkinstall
+sudo ldconfig
+```
+
+
+
+tesseract ( > 3.05)
+
+```bash
+sudo apt-get install git
+git clone https://github.com/tesseract-ocr/tesseract
+cd tesseract
+./autogen.sh
+./configure
+make
+sudo make install
+sudo ldconfig
+git clone https://github.com/tesseract-ocr/tessdata.git
+sudo mv ~/tessdata/* /usr/local/share/tessdata/
+```
+Another way in ubuntu was done by using tesseract 4
+
+```bash
+sudo add-apt-repository ppa:alex-p/tesseract-ocr
+sudo apt-get update
+sudo apt-get install tesseract-ocr
+```
+If you want tesseract to handle every language type:
+```bash
+sudo apt-get install tesseract-ocr-all
+```
+or if you want to install only specific languages like English or Italian:
+```bash
+sudo apt-get install tesseract-ocr-eng tesseract-ocr-ita
+```
+
+## How to install pySIC on Ubuntu 16.04
+
+For python dependencies see the requirements.txt file and/or launch in commandline:
+
+```bash
+git clone https://github.com/edoaxyz/image_to_hOCR.git
+cd image_to_hOCR
+sudo apt-get install libxml2-dev libxslt1-dev
+sudo python3 setup.py install
+```
+Put your images or scans in ```./data``` directory and test it:
+
+```python
+import pySIC
+pySIC.elaborate("merge")
+pySIC.elaborate("merge_ocr",ocr=True,lang='ita')
+```
+
+# Aims
 The objective was to create a script, which helps users to digitalize a book.<br>
 The users only need to scan the pages even with a portable scanner **on an high contrast** background.<br>
 With a simple method the script finds the color changing on the axes, from the top and from the bottom then it crosses the data to create a rectangle in which the page should stay. Then it crops the page with a jump (to improve the looks of the output).<br>
@@ -22,7 +92,7 @@ Now it do the same thing but in a gray scale format.<br>
 It also find the image rotation by the "Projection profile method".<br>
 By testing several times and findig the best solution, the script detect the skew and correct it.<br>
 It load the image in negative grayscale and with scipy and numpy sums it determines if the angle its the correct one.<br>
-### reading
+### R eading
 The reading script elaborate the images cropped by the cropper script and send them to "tesseract" to get an hOCR file wich contains the text boxes with the relative coordinates.<br>
 
 ## Debugging mode
