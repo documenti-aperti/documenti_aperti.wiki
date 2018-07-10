@@ -1,5 +1,5 @@
 # Python simple image cropper (PySIC)
-We made and installed this library on the site [documenti_aperti](https://documentiaperti.org/) for the elaboration of the documents inside Documenti Aperti. Images related to document needs to be put in ```./data``` folder, whereas the files created by the elaboration of images are put in ```./output``` folder, that contains two others folder based on on the type of the file: ```./output/out_hocr``` for .hocr files and ```./output/out_pdf``` for pdf files.
+We made and installed this library on the site [Documenti Aperti](https://documentiaperti.org/) for the elaboration of the documents inside Documenti Aperti. Images related to document needs to be put in ```./data``` folder, whereas the files created by the elaboration of images are put in ```./output``` folder, that contains two others folder based on on the type of the file: ```./output/out_hocr``` for .hocr files and ```./output/out_pdf``` for pdf files.
 
 ## Requirements
 
