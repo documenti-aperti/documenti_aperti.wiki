@@ -1,7 +1,7 @@
 ## How is it made?
 The HOCR editor is built using the [HOCR-proofreader library](https://github.com/not-implemented/hocr-proofreader) and [material design templates](https://getmdl.io/components/index.html#buttons-section).
 
-The HOCR-proofreader library allows a linked view of both the original image and the parallel HOCR text.
+The HOCR-proofreader library allows a linked view of both the original image and the parallel HOCR text. <br>
 The material design templates give the GUI a simple, smooth and user-friendly look.
 
 ## The GUI features
